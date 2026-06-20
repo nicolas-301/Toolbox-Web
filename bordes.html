@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bordes — Toolbox Web</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Estilos base comunes (paleta pastel) -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* ===== ESTILOS ESPECÍFICOS DE BORDES ===== */
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1.2rem;
+            color: var(--text-1);
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+        .section-title:first-of-type { margin-top: 0; }
+
+        /* Grid de tarjetas */
+        .borders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 1.2rem;
+        }
+        .border-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all var(--trans);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        .border-card:hover {
+            border-color: var(--border-active);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Demostraciones visuales */
+        .demo-radius {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-dim);
+            border: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: .65rem;
+            color: var(--accent-strong);
+            text-align: center;
+            line-height: 1.2;
+        }
+        .demo-border-style {
+            width: 100px;
+            height: 60px;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: .65rem;
+            color: var(--text-2);
+        }
+        .demo-border-width {
+            width: 100px;
+            height: 60px;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: .65rem;
+            color: var(--text-2);
+        }
+        .demo-shape {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: .6rem;
+            color: var(--text-3);
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .border-name {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-1);
+        }
+        .border-code {
+            background: #f4f9fc;                /* fondo claro azulado pastel */
+            border-radius: var(--radius-sm);
+            padding: .6rem .8rem;
+            font-family: var(--font-mono);
+            font-size: .65rem;
+            color: #3A5A6B;
+            width: 100%;
+            text-align: center;
+            word-break: break-word;
+            line-height: 1.6;
+        }
+
+        /* Botón flotante (coherente con la paleta pastel) */
+        .floating-home {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 90;
+            width: 48px;
+            height: 48px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-active);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            box-shadow: var(--shadow-hover);
+            transition: all var(--trans);
+            text-decoration: none;
+        }
+        .floating-home:hover {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(123, 167, 201, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                <rect width="26" height="26" rx="6" fill="rgba(123,167,201,.15)"/>
+                <path d="M6 8.5h6M6 13h9M6 17.5h5" stroke="#7BA7C9" stroke-width="1.75" stroke-linecap="round"/>
+                <rect x="16.5" y="11.5" width="3.5" height="3.5" rx="1" fill="#9BC1D9"/>
+            </svg>
+            Toolbox Web
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="tipografias.html">Tipografías</a>
+            <a href="colores.html">Colores</a>
+            <a href="gradientes.html">Gradientes</a>
+            <a href="sombras.html">Sombras</a>
+            <a href="animaciones.html">Animaciones</a>
+            <a href="iconos.html">Íconos</a>
+            <a href="espaciado.html">Espaciado</a>
+            <a href="bordes.html" class="active">Bordes</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1 class="page-title">Bordes</h1>
+        <p class="page-desc">Radios de borde, estilos, anchos y formas CSS puras como círculos, pastillas y blobs. Código listo para copiar.</p>
+    </header>
+
+    <main class="page-content">
+        <!-- Radios de borde -->
+        <h2 class="section-title">Radios de borde</h2>
+        <div class="borders-grid">
+            <div class="border-card">
+                <div class="demo-radius" style="border-radius: 0;">0px</div>
+                <div class="border-name">Sin radio</div>
+                <div class="border-code">border-radius: 0;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-radius" style="border-radius: 4px;">4px</div>
+                <div class="border-name">Pequeño</div>
+                <div class="border-code">border-radius: 4px;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-radius" style="border-radius: 8px;">8px</div>
+                <div class="border-name">Medio</div>
+                <div class="border-code">border-radius: 8px;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-radius" style="border-radius: 14px;">14px</div>
+                <div class="border-name">Estándar</div>
+                <div class="border-code">border-radius: 14px;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-radius" style="border-radius: 24px;">24px</div>
+                <div class="border-name">Grande</div>
+                <div class="border-code">border-radius: 24px;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-radius" style="border-radius: 999px; width: 100px;">999px</div>
+                <div class="border-name">Pastilla</div>
+                <div class="border-code">border-radius: 999px;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-radius" style="border-radius: 50%;">50%</div>
+                <div class="border-name">Círculo</div>
+                <div class="border-code">border-radius: 50%;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-radius" style="border-radius: 24px 4px 24px 4px;">24/4</div>
+                <div class="border-name">Asimétrico</div>
+                <div class="border-code">border-radius: 24px 4px 24px 4px;</div>
+            </div>
+        </div>
+
+        <!-- Estilos de borde -->
+        <h2 class="section-title">Estilos de borde</h2>
+        <div class="borders-grid">
+            <div class="border-card">
+                <div class="demo-border-style" style="border: 2px solid var(--accent);">solid</div>
+                <div class="border-name">Sólido</div>
+                <div class="border-code">border: 2px solid #7BA7C9;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-border-style" style="border: 2px dashed var(--accent);">dashed</div>
+                <div class="border-name">Discontinuo</div>
+                <div class="border-code">border: 2px dashed #7BA7C9;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-border-style" style="border: 2px dotted var(--accent);">dotted</div>
+                <div class="border-name">Punteado</div>
+                <div class="border-code">border: 2px dotted #7BA7C9;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-border-style" style="border: 4px double var(--accent);">double</div>
+                <div class="border-name">Doble</div>
+                <div class="border-code">border: 4px double #7BA7C9;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-border-style" style="border: 3px groove var(--accent);">groove</div>
+                <div class="border-name">Surco</div>
+                <div class="border-code">border: 3px groove #7BA7C9;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-border-style" style="border-bottom: 3px solid var(--accent);">bottom</div>
+                <div class="border-name">Solo inferior</div>
+                <div class="border-code">border-bottom: 3px solid #7BA7C9;</div>
+            </div>
+        </div>
+
+        <!-- Anchos de borde -->
+        <h2 class="section-title">Anchos de borde</h2>
+        <div class="borders-grid">
+            <div class="border-card">
+                <div class="demo-border-width" style="border: 1px solid var(--accent);">1px</div>
+                <div class="border-name">Fino</div>
+                <div class="border-code">border: 1px solid #7BA7C9;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-border-width" style="border: 2px solid var(--accent);">2px</div>
+                <div class="border-name">Normal</div>
+                <div class="border-code">border: 2px solid #7BA7C9;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-border-width" style="border: 4px solid var(--accent);">4px</div>
+                <div class="border-name">Medio</div>
+                <div class="border-code">border: 4px solid #7BA7C9;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-border-width" style="border: 6px solid var(--accent);">6px</div>
+                <div class="border-name">Grueso</div>
+                <div class="border-code">border: 6px solid #7BA7C9;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-border-width" style="border: 8px solid var(--accent);">8px</div>
+                <div class="border-name">Extra grueso</div>
+                <div class="border-code">border: 8px solid #7BA7C9;</div>
+            </div>
+        </div>
+
+        <!-- Formas CSS puras -->
+        <h2 class="section-title">Formas CSS puras</h2>
+        <div class="borders-grid">
+            <div class="border-card">
+                <div class="demo-shape" style="background: var(--accent-dim); border: 2px solid var(--accent); border-radius: 50%;">círculo</div>
+                <div class="border-name">Círculo</div>
+                <div class="border-code">width: 80px;
+height: 80px;
+border-radius: 50%;
+background: ...;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-shape" style="background: var(--accent-dim); border: 2px solid var(--accent); border-radius: 999px; width: 100px;">pastilla</div>
+                <div class="border-name">Pastilla</div>
+                <div class="border-code">width: 100px;
+height: 80px;
+border-radius: 999px;
+background: ...;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-shape" style="width: 0; height: 0; border-left: 40px solid transparent; border-right: 40px solid transparent; border-bottom: 70px solid var(--accent-dim); border-top: none; background: none;"></div>
+                <div class="border-name">Triángulo</div>
+                <div class="border-code">width: 0;
+height: 0;
+border-left: 40px solid transparent;
+border-right: 40px solid transparent;
+border-bottom: 70px solid #...;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-shape" style="background: var(--accent-dim); border: 2px solid var(--accent); border-radius: 50% / 60% 40%; width: 100px;">óvalo</div>
+                <div class="border-name">Óvalo</div>
+                <div class="border-code">width: 100px;
+height: 80px;
+border-radius: 50% / 60% 40%;
+background: ...;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-shape" style="background: var(--accent-dim); border: 2px solid var(--accent); border-radius: 60% 40% 50% 50% / 50% 60% 40% 50%;">blob</div>
+                <div class="border-name">Blob</div>
+                <div class="border-code">border-radius: 60% 40% 50% 50% /
+  50% 60% 40% 50%;
+background: ...;</div>
+            </div>
+            <div class="border-card">
+                <div class="demo-shape" style="background: var(--accent-dim); border: 2px solid var(--accent); border-radius: 2px 16px 2px 16px;">nota</div>
+                <div class="border-name">Nota adhesiva</div>
+                <div class="border-code">border-radius: 2px 16px 2px 16px;
+background: ...;</div>
+            </div>
+        </div>
+    </main>
+
+ <footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>Toolbox Web</h4>
+            <p>Tu colección de herramientas visuales para diseño web: tipografías, colores, gradientes, sombras y más. Todo listo para copiar y pegar.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explora</h4>
+            <ul>
+                <li><a href="tipografias.html">Tipografías</a></li>
+                <li><a href="colores.html">Colores</a></li>
+                <li><a href="gradientes.html">Gradientes</a></li>
+                <li><a href="sombras.html">Sombras CSS</a></li>
+                <li><a href="animaciones.html">Animaciones</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Más herramientas</h4>
+            <ul>
+                <li><a href="iconos.html">Íconos SVG</a></li>
+                <li><a href="espaciado.html">Espaciado</a></li>
+                <li><a href="bordes.html">Bordes</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span class="footer-brand">Toolbox Web</span>
+        <span>Caja de herramientas web para diseñadores</span>
+    </div>
+</footer>
+
+    <!-- Botón flotante de regreso al inicio -->
+    <a href="index.html" class="floating-home" title="Volver al inicio">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+    </a>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipografías — Toolbox Web</title>
+
+    <!-- Fuentes del sistema + Google Fonts para muestras -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600;700&family=Lato:wght@400;700;900&family=Montserrat:wght@400;600;700&family=Merriweather:wght@400;700&family=Poppins:wght@400;600;700&family=Raleway:wght@400;600;700&family=Nunito:wght@400;600;700&family=Source+Sans+Pro:wght@400;600;700&family=Ubuntu:wght@400;500;700&family=Fira+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos base comunes (paleta pastel) -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* ===== ESTILOS ESPECÍFICOS DE TIPOGRAFÍAS ===== */
+        .sample-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+        .sample-input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px dashed var(--border);
+            background: transparent;
+            font-family: inherit;
+            font-size: 1.8rem;
+            padding: .5rem 0;
+            margin-bottom: 1.5rem;
+            color: var(--text-1);
+            outline: none;
+            transition: border-color var(--trans);
+        }
+        .sample-input:focus {
+            border-bottom-color: var(--accent);
+        }
+
+        .fonts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+        .font-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all var(--trans);
+        }
+        .font-card:hover {
+            border-color: var(--border-active);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .font-preview {
+            font-size: 2rem;
+            line-height: 1.3;
+            margin-bottom: .8rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .font-name {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-1);
+            margin-bottom: .2rem;
+        }
+        .font-category {
+            font-size: .75rem;
+            color: var(--text-3);
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            margin-bottom: .8rem;
+        }
+        .code-snippet {
+            background: #f4f9fc; /* fondo claro azulado pastel */
+            border-radius: var(--radius-sm);
+            padding: .6rem .8rem;
+            font-family: var(--font-mono);
+            font-size: .7rem;
+            color: #3A5A6B;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        /* Botón flotante (coherente con la paleta pastel) */
+        .floating-home {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 90;
+            width: 48px;
+            height: 48px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-active);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            box-shadow: var(--shadow-hover);
+            transition: all var(--trans);
+            text-decoration: none;
+        }
+        .floating-home:hover {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(123, 167, 201, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                <rect width="26" height="26" rx="6" fill="rgba(123,167,201,.15)"/>
+                <path d="M6 8.5h6M6 13h9M6 17.5h5" stroke="#7BA7C9" stroke-width="1.75" stroke-linecap="round"/>
+                <rect x="16.5" y="11.5" width="3.5" height="3.5" rx="1" fill="#9BC1D9"/>
+            </svg>
+            Toolbox Web
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="tipografias.html" class="active">Tipografías</a>
+            <a href="colores.html">Colores</a>
+            <a href="gradientes.html">Gradientes</a>
+            <a href="sombras.html">Sombras</a>
+            <a href="animaciones.html">Animaciones</a>
+            <a href="iconos.html">Íconos</a>
+            <a href="espaciado.html">Espaciado</a>
+            <a href="bordes.html">Bordes</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1 class="page-title">Tipografías</h1>
+        <p class="page-desc">12 fuentes de Google Fonts con muestras editables. Escribe abajo para probar cada tipo de letra.</p>
+    </header>
+
+    <main class="page-content">
+        <!-- Muestra editable -->
+        <div class="sample-box">
+            <input type="text" class="sample-input" id="sampleText" value="El diseño es el alma de la web." placeholder="Escribe algo...">
+            <p style="font-size: .85rem; color: var(--text-3);">↗ El texto que escribas se aplicará a todas las muestras.</p>
+        </div>
+
+        <div class="fonts-grid" id="fontsContainer"></div>
+    </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>Toolbox Web</h4>
+            <p>Tu colección de herramientas visuales para diseño web: tipografías, colores, gradientes, sombras y más. Todo listo para copiar y pegar.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explora</h4>
+            <ul>
+                <li><a href="tipografias.html">Tipografías</a></li>
+                <li><a href="colores.html">Colores</a></li>
+                <li><a href="gradientes.html">Gradientes</a></li>
+                <li><a href="sombras.html">Sombras CSS</a></li>
+                <li><a href="animaciones.html">Animaciones</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Más herramientas</h4>
+            <ul>
+                <li><a href="iconos.html">Íconos SVG</a></li>
+                <li><a href="espaciado.html">Espaciado</a></li>
+                <li><a href="bordes.html">Bordes</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span class="footer-brand">Toolbox Web</span>
+        <span>Caja de herramientas web para diseñadores</span>
+    </div>
+</footer>
+
+    <!-- Botón flotante de regreso al inicio -->
+    <a href="index.html" class="floating-home" title="Volver al inicio">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+    </a>
+
+    <script>
+        const fonts = [
+            { name: 'Roboto', category: 'Sans Serif', family: "'Roboto', sans-serif", weights: '400,500,700' },
+            { name: 'Open Sans', category: 'Sans Serif', family: "'Open Sans', sans-serif", weights: '400,600,700' },
+            { name: 'Lato', category: 'Sans Serif', family: "'Lato', sans-serif", weights: '400,700,900' },
+            { name: 'Montserrat', category: 'Sans Serif', family: "'Montserrat', sans-serif", weights: '400,600,700' },
+            { name: 'Poppins', category: 'Sans Serif', family: "'Poppins', sans-serif", weights: '400,600,700' },
+            { name: 'Raleway', category: 'Sans Serif', family: "'Raleway', sans-serif", weights: '400,600,700' },
+            { name: 'Nunito', category: 'Sans Serif', family: "'Nunito', sans-serif", weights: '400,600,700' },
+            { name: 'Ubuntu', category: 'Sans Serif', family: "'Ubuntu', sans-serif", weights: '400,500,700' },
+            { name: 'Fira Sans', category: 'Sans Serif', family: "'Fira Sans', sans-serif", weights: '400,500,700' },
+            { name: 'Merriweather', category: 'Serif', family: "'Merriweather', serif", weights: '400,700' },
+            { name: 'Playfair Display', category: 'Serif', family: "'Playfair Display', serif", weights: '500,600,700' },
+            { name: 'Source Sans Pro', category: 'Sans Serif', family: "'Source Sans Pro', sans-serif", weights: '400,600,700' }
+        ];
+
+        const sampleInput = document.getElementById('sampleText');
+        const container = document.getElementById('fontsContainer');
+
+        function renderFonts() {
+            const text = sampleInput.value || 'El diseño es el alma de la web.';
+            container.innerHTML = fonts.map(font => `
+                <div class="font-card">
+                    <div class="font-preview" style="font-family: ${font.family}; font-weight: 400;">${text}</div>
+                    <div class="font-name">${font.name}</div>
+                    <div class="font-category">${font.category}</div>
+                    <div class="code-snippet">font-family: ${font.family};</div>
+                </div>
+            `).join('');
+        }
+
+        sampleInput.addEventListener('input', renderFonts);
+        renderFonts();
+    </script>
+</body>
+</html>

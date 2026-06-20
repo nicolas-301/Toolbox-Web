@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colores — Toolbox Web</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Estilos base comunes (paleta pastel) -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* ===== ESTILOS ESPECÍFICOS DE COLORES ===== */
+        .palette-section {
+            margin-bottom: 3rem;
+        }
+        .palette-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-1);
+        }
+        .palette-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .8rem;
+            margin-bottom: 2rem;
+        }
+        .color-swatch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem;
+            min-width: 100px;
+            flex: 1;
+            box-shadow: var(--shadow);
+            transition: all var(--trans);
+        }
+        .color-swatch:hover {
+            border-color: var(--border-active);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .color-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+        }
+        .color-hex {
+            font-family: var(--font-mono);
+            font-size: .8rem;
+            color: var(--text-2);
+            font-weight: 500;
+        }
+
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: .8rem;
+            margin-top: 1rem;
+        }
+        .popular-color {
+            aspect-ratio: 1;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: .4rem;
+            font-family: var(--font-mono);
+            font-size: .65rem;
+            color: #fff;
+            text-shadow: 0 0 4px rgba(0,0,0,0.4);
+            transition: all var(--trans);
+            cursor: default;
+        }
+        .popular-color:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Botón flotante (coherente con la paleta pastel) */
+        .floating-home {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 90;
+            width: 48px;
+            height: 48px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-active);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            box-shadow: var(--shadow-hover);
+            transition: all var(--trans);
+            text-decoration: none;
+        }
+        .floating-home:hover {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(123, 167, 201, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                <rect width="26" height="26" rx="6" fill="rgba(123,167,201,.15)"/>
+                <path d="M6 8.5h6M6 13h9M6 17.5h5" stroke="#7BA7C9" stroke-width="1.75" stroke-linecap="round"/>
+                <rect x="16.5" y="11.5" width="3.5" height="3.5" rx="1" fill="#9BC1D9"/>
+            </svg>
+            Toolbox Web
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="tipografias.html">Tipografías</a>
+            <a href="colores.html" class="active">Colores</a>
+            <a href="gradientes.html">Gradientes</a>
+            <a href="sombras.html">Sombras</a>
+            <a href="animaciones.html">Animaciones</a>
+            <a href="iconos.html">Íconos</a>
+            <a href="espaciado.html">Espaciado</a>
+            <a href="bordes.html">Bordes</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1 class="page-title">Colores</h1>
+        <p class="page-desc">10 paletas curadas de 5 tonos con valores HEX. También una selección de colores individuales populares.</p>
+    </header>
+
+    <main class="page-content">
+        <!-- Paletas -->
+        <div class="palette-section">
+            <div class="palette-title">Atardecer</div>
+            <div class="palette-row" id="palette1"></div>
+
+            <div class="palette-title">Bosque</div>
+            <div class="palette-row" id="palette2"></div>
+
+            <div class="palette-title">Océano</div>
+            <div class="palette-row" id="palette3"></div>
+
+            <div class="palette-title">Terracota</div>
+            <div class="palette-row" id="palette4"></div>
+
+            <div class="palette-title">Lavanda</div>
+            <div class="palette-row" id="palette5"></div>
+
+            <div class="palette-title">Cítricos</div>
+            <div class="palette-row" id="palette6"></div>
+
+            <div class="palette-title">Noche</div>
+            <div class="palette-row" id="palette7"></div>
+
+            <div class="palette-title">Menta</div>
+            <div class="palette-row" id="palette8"></div>
+
+            <div class="palette-title">Coral</div>
+            <div class="palette-row" id="palette9"></div>
+
+            <div class="palette-title">Café</div>
+            <div class="palette-row" id="palette10"></div>
+        </div>
+
+        <!-- Colores populares -->
+        <div class="palette-section">
+            <div class="palette-title">Colores populares</div>
+            <div class="popular-grid" id="popularColors"></div>
+        </div>
+    </main>
+
+   <footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>Toolbox Web</h4>
+            <p>Tu colección de herramientas visuales para diseño web: tipografías, colores, gradientes, sombras y más. Todo listo para copiar y pegar.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explora</h4>
+            <ul>
+                <li><a href="tipografias.html">Tipografías</a></li>
+                <li><a href="colores.html">Colores</a></li>
+                <li><a href="gradientes.html">Gradientes</a></li>
+                <li><a href="sombras.html">Sombras CSS</a></li>
+                <li><a href="animaciones.html">Animaciones</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Más herramientas</h4>
+            <ul>
+                <li><a href="iconos.html">Íconos SVG</a></li>
+                <li><a href="espaciado.html">Espaciado</a></li>
+                <li><a href="bordes.html">Bordes</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span class="footer-brand">Toolbox Web</span>
+        <span>Caja de herramientas web para diseñadores</span>
+    </div>
+</footer>
+
+    <!-- Botón flotante de regreso al inicio -->
+    <a href="index.html" class="floating-home" title="Volver al inicio">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+    </a>
+
+    <script>
+        const palettes = [
+            ['#FF6B6B', '#FF8E72', '#FFA07A', '#FFDAB9', '#FFE4E1'],
+            ['#2D6A4F', '#40916C', '#52B788', '#95D5B2', '#D8F3DC'],
+            ['#03045E', '#0077B6', '#00B4D8', '#90E0EF', '#CAF0F8'],
+            ['#BC6C25', '#DDA15E', '#E6B87E', '#F2D5B5', '#FEFAE0'],
+            ['#5E548E', '#9F86C0', '#BE95C4', '#D8B4E2', '#F3E8FF'],
+            ['#F4A261', '#E9C46A', '#F4E285', '#FAEDCD', '#FEFAE0'],
+            ['#1B1B3A', '#4A4E69', '#8D99AE', '#B8B8D1', '#F0F0F5'],
+            ['#2A9D8F', '#48B5A3', '#80CDC1', '#B7E4D9', '#E0F5F1'],
+            ['#FF6B6B', '#FF8C69', '#FFA07A', '#FFBFA0', '#FFD6C2'],
+            ['#6F4E37', '#A67B5B', '#C8A27A', '#E6CDAE', '#F5E6D3']
+        ];
+
+        function renderPalette(containerId, colors) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = colors.map(hex => `
+                <div class="color-swatch">
+                    <div class="color-circle" style="background-color: ${hex};"></div>
+                    <span class="color-hex">${hex}</span>
+                </div>
+            `).join('');
+        }
+
+        for (let i = 0; i < palettes.length; i++) {
+            renderPalette(`palette${i+1}`, palettes[i]);
+        }
+
+        const popularColors = [
+            '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7',
+            '#DDA0DD', '#98D8C8', '#F7DC6F', '#BB8FCE', '#85C1E9',
+            '#F8C471', '#82E0AA', '#F1948A', '#85929E', '#AED6F1',
+            '#E59866', '#7FB3D8', '#F0B27A', '#73C6B6', '#D7BDE2'
+        ];
+
+        const popularGrid = document.getElementById('popularColors');
+        popularGrid.innerHTML = popularColors.map(hex => `
+            <div class="popular-color" style="background-color: ${hex};">
+                ${hex}
+            </div>
+        `).join('');
+    </script>
+</body>
+</html>

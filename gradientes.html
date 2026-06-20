@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradientes — Toolbox Web</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Estilos base comunes (paleta pastel) -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* ===== ESTILOS ESPECÍFICOS DE GRADIENTES ===== */
+        .gradients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.2rem;
+        }
+        .gradient-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all var(--trans);
+        }
+        .gradient-card:hover {
+            border-color: var(--border-active);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .gradient-preview {
+            width: 100%;
+            height: 140px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: .8rem;
+        }
+        .gradient-type {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(4px);
+            font-size: .65rem;
+            font-weight: 600;
+            color: var(--text-1);
+            padding: .2rem .6rem;
+            border-radius: 100px;
+            font-family: var(--font-body);
+        }
+        .gradient-info {
+            padding: 1rem 1.2rem;
+        }
+        .gradient-name {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: .5rem;
+            color: var(--text-1);
+        }
+        .gradient-code {
+            background: #f4f9fc; /* fondo claro azulado pastel */
+            border-radius: var(--radius-sm);
+            padding: .6rem .8rem;
+            font-family: var(--font-mono);
+            font-size: .68rem;
+            color: #3A5A6B;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.6;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1.2rem;
+            color: var(--text-1);
+        }
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Botón flotante (coherente con la paleta pastel) */
+        .floating-home {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 90;
+            width: 48px;
+            height: 48px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-active);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            box-shadow: var(--shadow-hover);
+            transition: all var(--trans);
+            text-decoration: none;
+        }
+        .floating-home:hover {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(123, 167, 201, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                <rect width="26" height="26" rx="6" fill="rgba(123,167,201,.15)"/>
+                <path d="M6 8.5h6M6 13h9M6 17.5h5" stroke="#7BA7C9" stroke-width="1.75" stroke-linecap="round"/>
+                <rect x="16.5" y="11.5" width="3.5" height="3.5" rx="1" fill="#9BC1D9"/>
+            </svg>
+            Toolbox Web
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="tipografias.html">Tipografías</a>
+            <a href="colores.html">Colores</a>
+            <a href="gradientes.html" class="active">Gradientes</a>
+            <a href="sombras.html">Sombras</a>
+            <a href="animaciones.html">Animaciones</a>
+            <a href="iconos.html">Íconos</a>
+            <a href="espaciado.html">Espaciado</a>
+            <a href="bordes.html">Bordes</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1 class="page-title">Gradientes</h1>
+        <p class="page-desc">15+ gradientes lineales y radiales con código CSS exacto, listos para copiar y usar en tus proyectos.</p>
+    </header>
+
+    <main class="page-content">
+        <h2 class="section-title">Lineales</h2>
+        <div class="gradients-grid" id="linearGradients"></div>
+
+        <h2 class="section-title">Radiales</h2>
+        <div class="gradients-grid" id="radialGradients"></div>
+    </main>
+
+ <footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>Toolbox Web</h4>
+            <p>Tu colección de herramientas visuales para diseño web: tipografías, colores, gradientes, sombras y más. Todo listo para copiar y pegar.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explora</h4>
+            <ul>
+                <li><a href="tipografias.html">Tipografías</a></li>
+                <li><a href="colores.html">Colores</a></li>
+                <li><a href="gradientes.html">Gradientes</a></li>
+                <li><a href="sombras.html">Sombras CSS</a></li>
+                <li><a href="animaciones.html">Animaciones</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Más herramientas</h4>
+            <ul>
+                <li><a href="iconos.html">Íconos SVG</a></li>
+                <li><a href="espaciado.html">Espaciado</a></li>
+                <li><a href="bordes.html">Bordes</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span class="footer-brand">Toolbox Web</span>
+        <span>Caja de herramientas web para diseñadores</span>
+    </div>
+</footer>
+
+    <!-- Botón flotante de regreso al inicio -->
+    <a href="index.html" class="floating-home" title="Volver al inicio">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+    </a>
+
+    <script>
+        const linearGradients = [
+            { name: 'Atardecer cálido', css: 'linear-gradient(135deg, #f6d365 0%, #fda085 100%)', colors: '#f6d365, #fda085' },
+            { name: 'Terracota suave', css: 'linear-gradient(135deg, #c67e4b 0%, #e09d5e 100%)', colors: '#c67e4b, #e09d5e' },
+            { name: 'Bosque sereno', css: 'linear-gradient(135deg, #2d6a4f 0%, #52b788 100%)', colors: '#2d6a4f, #52b788' },
+            { name: 'Océano profundo', css: 'linear-gradient(135deg, #03045e 0%, #00b4d8 100%)', colors: '#03045e, #00b4d8' },
+            { name: 'Lavanda etérea', css: 'linear-gradient(135deg, #5e548e 0%, #be95c4 100%)', colors: '#5e548e, #be95c4' },
+            { name: 'Menta fresca', css: 'linear-gradient(135deg, #2a9d8f 0%, #80cdc1 100%)', colors: '#2a9d8f, #80cdc1' },
+            { name: 'Coral vibrante', css: 'linear-gradient(135deg, #ff6b6b 0%, #ffa07a 100%)', colors: '#ff6b6b, #ffa07a' },
+            { name: 'Amanecer dorado', css: 'linear-gradient(135deg, #e9c46a 0%, #f4e285 100%)', colors: '#e9c46a, #f4e285' },
+            { name: 'Noche elegante', css: 'linear-gradient(135deg, #1b1b3a 0%, #4a4e69 100%)', colors: '#1b1b3a, #4a4e69' },
+            { name: 'Café cremoso', css: 'linear-gradient(135deg, #6f4e37 0%, #c8a27a 100%)', colors: '#6f4e37, #c8a27a' }
+        ];
+
+        const radialGradients = [
+            { name: 'Resplandor central', css: 'radial-gradient(circle at center, #f6d365 0%, #fda085 100%)', colors: '#f6d365, #fda085' },
+            { name: 'Esquina iluminada', css: 'radial-gradient(circle at top left, #c67e4b 0%, #fcf9f6 70%)', colors: '#c67e4b, #fcf9f6' },
+            { name: 'Difuminado natural', css: 'radial-gradient(circle at 50% 50%, #52b788 0%, #d8f3dc 100%)', colors: '#52b788, #d8f3dc' },
+            { name: 'Profundidad oceánica', css: 'radial-gradient(ellipse at bottom, #0077b6 0%, #03045e 100%)', colors: '#0077b6, #03045e' },
+            { name: 'Sueño lavanda', css: 'radial-gradient(circle at 30% 30%, #be95c4 0%, #f3e8ff 100%)', colors: '#be95c4, #f3e8ff' },
+            { name: 'Toque de menta', css: 'radial-gradient(circle at right, #80cdc1 0%, #e0f5f1 100%)', colors: '#80cdc1, #e0f5f1' }
+        ];
+
+        function renderGradients(containerId, gradients, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = gradients.map(g => `
+                <div class="gradient-card">
+                    <div class="gradient-preview" style="background: ${g.css};">
+                        <span class="gradient-type">${type}</span>
+                    </div>
+                    <div class="gradient-info">
+                        <div class="gradient-name">${g.name}</div>
+                        <div class="gradient-code">${g.css}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        renderGradients('linearGradients', linearGradients, 'linear');
+        renderGradients('radialGradients', radialGradients, 'radial');
+    </script>
+</body>
+</html>

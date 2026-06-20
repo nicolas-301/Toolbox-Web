@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toolbox Web — Caja de herramientas web</title>
+
+    <!-- Fuentes: Playfair Display (display) · Inter (body) · Fira Code (mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Estilos externos -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                <rect width="26" height="26" rx="6" fill="rgba(123,167,201,.15)"/>
+                <path d="M6 8.5h6M6 13h9M6 17.5h5" stroke="#7BA7C9" stroke-width="1.75" stroke-linecap="round"/>
+                <rect x="16.5" y="11.5" width="3.5" height="3.5" rx="1" fill="#9BC1D9"/>
+            </svg>
+            Toolbox Web
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="active">Inicio</a>
+            <a href="tipografias.html">Tipografías</a>
+            <a href="colores.html">Colores</a>
+            <a href="gradientes.html">Gradientes</a>
+            <a href="sombras.html">Sombras</a>
+            <a href="animaciones.html">Animaciones</a>
+            <a href="iconos.html">Íconos</a>
+            <a href="espaciado.html">Espaciado</a>
+            <a href="bordes.html">Bordes</a>
+        </div>
+    </nav>
+
+    <!-- HERO CON DOS COLUMNAS -->
+    <section class="hero">
+        <div class="hero-bg-glow"></div>
+        <div class="hero-bg-glow2"></div>
+
+        <div class="hero-text">
+           <h1 class="hero-title">
+    Caja de<br>
+    herramientas<br>
+    <span>web.</span>
+</h1>
+            <p class="hero-sub">
+                Referencia visual completa de tipografías, paletas, gradientes, sombras y animaciones. Todo lo que necesitas para diseñar interfaces modernas, sin salir del navegador.
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-num">8</span>
+                    <span class="stat-label">Herramientas</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num">100+</span>
+                    <span class="stat-label">Referencias CSS</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPOSICIÓN VISUAL ANIMADA A LA DERECHA -->
+        <div class="hero-visual">
+            <div class="visual-grid">
+                <!-- Tipografía -->
+                <div class="visual-card">
+                    <div class="visual-typography">
+                        Aa
+                        <small>Playfair Display</small>
+                    </div>
+                </div>
+                <!-- Paleta de colores -->
+                <div class="visual-card">
+                    <div class="visual-colors">
+                        <div class="color-stripe"></div>
+                        <div class="color-stripe"></div>
+                        <div class="color-stripe"></div>
+                        <div class="color-stripe"></div>
+                    </div>
+                </div>
+                <!-- Gradiente -->
+                <div class="visual-card">
+                    <div class="visual-gradient">
+                        Gradiente lineal
+                    </div>
+                </div>
+                <!-- Sombras -->
+                <div class="visual-card">
+                    <div class="visual-shadow">
+                        Sombra
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOOLS GRID -->
+    <section class="tools-section">
+        <div class="section-header">
+            <h2 class="section-h2">Explora las herramientas</h2>
+            <p class="section-p">Haz clic en una tarjeta para acceder a la herramienta</p>
+        </div>
+
+        <div class="tools-grid">
+
+            <a href="tipografias.html" class="tool-card">
+                <div class="card-top">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                            <polyline points="4 7 4 4 20 4 20 7" />
+                            <line x1="9" y1="20" x2="15" y2="20" />
+                            <line x1="12" y1="4" x2="12" y2="20" />
+                        </svg>
+                    </div>
+                    <span class="card-num">01</span>
+                </div>
+                <div>
+                    <h3 class="card-name">Tipografías</h3>
+                    <p class="card-desc">12 fuentes de Google Fonts con muestras editables, categorías y código CSS listo para copiar.</p>
+                </div>
+                <span class="card-cta">Explorar →</span>
+            </a>
+
+            <a href="colores.html" class="tool-card">
+                <div class="card-top">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="13.5" cy="6.5" r="2.5" />
+                            <circle cx="17.5" cy="10.5" r="2.5" />
+                            <circle cx="8.5" cy="7.5" r="2.5" />
+                            <circle cx="6.5" cy="12.5" r="2.5" />
+                            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+                        </svg>
+                    </div>
+                    <span class="card-num">02</span>
+                </div>
+                <div>
+                    <h3 class="card-name">Colores</h3>
+                    <p class="card-desc">10 paletas curadas de 5 tonos con valores HEX visibles y colores individuales populares.</p>
+                </div>
+                <span class="card-cta">Explorar →</span>
+            </a>
+
+            <a href="gradientes.html" class="tool-card">
+                <div class="card-top">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                            <defs>
+                                <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#7BA7C9" />
+                                    <stop offset="100%" stop-color="#7DB5A5" />
+                                </linearGradient>
+                            </defs>
+                            <rect x="3" y="3" width="18" height="18" rx="3" stroke="url(#cg)" />
+                            <line x1="3" y1="12" x2="21" y2="12" stroke="url(#cg)" />
+                        </svg>
+                    </div>
+                    <span class="card-num">03</span>
+                </div>
+                <div>
+                    <h3 class="card-name">Gradientes</h3>
+                    <p class="card-desc">15+ gradientes lineales y radiales con código CSS exacto, listos para usar directamente.</p>
+                </div>
+                <span class="card-cta">Explorar →</span>
+            </a>
+
+            <a href="sombras.html" class="tool-card">
+                <div class="card-top">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <rect x="3" y="3" width="13" height="13" rx="2.5" stroke-linecap="round" />
+                            <rect x="8" y="8" width="13" height="13" rx="2.5" stroke-opacity=".35" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <span class="card-num">04</span>
+                </div>
+                <div>
+                    <h3 class="card-name">Sombras CSS</h3>
+                    <p class="card-desc">12 estilos de box-shadow: suaves, duras, de colores, neón e inset. Código exacto incluido.</p>
+                </div>
+                <span class="card-cta">Explorar →</span>
+            </a>
+
+            <a href="animaciones.html" class="tool-card">
+                <div class="card-top">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                            <path d="M12 2a4 4 0 0 1 4 4c0 3-4 6-4 6s-4-3-4-6a4 4 0 0 1 4-4z" />
+                            <path d="M12 22v-8M8 18l4 4 4-4" />
+                        </svg>
+                    </div>
+                    <span class="card-num">05</span>
+                </div>
+                <div>
+                    <h3 class="card-name">Animaciones</h3>
+                    <p class="card-desc">12+ animaciones @keyframes en loop: bounce, pulse, glitch, typing, float y más.</p>
+                </div>
+                <span class="card-cta">Explorar →</span>
+            </a>
+
+            <a href="iconos.html" class="tool-card">
+                <div class="card-top">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                        </svg>
+                    </div>
+                    <span class="card-num">06</span>
+                </div>
+                <div>
+                    <h3 class="card-name">Íconos SVG</h3>
+                    <p class="card-desc">Galería de 24+ íconos SVG inline categorizados. Código listo para pegar en tu HTML.</p>
+                </div>
+                <span class="card-cta">Explorar →</span>
+            </a>
+
+            <a href="espaciado.html" class="tool-card">
+                <div class="card-top">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                            <line x1="3" y1="6" x2="21" y2="6" stroke-opacity=".4" />
+                            <line x1="3" y1="12" x2="21" y2="12" stroke-opacity=".4" />
+                            <line x1="3" y1="18" x2="21" y2="18" stroke-opacity=".4" />
+                            <rect x="6" y="9" width="12" height="6" rx="1" />
+                        </svg>
+                    </div>
+                    <span class="card-num">07</span>
+                </div>
+                <div>
+                    <h3 class="card-name">Espaciado</h3>
+                    <p class="card-desc">Escala visual de espaciado en px/rem, variables CSS y escala tipográfica completa.</p>
+                </div>
+                <span class="card-cta">Explorar →</span>
+            </a>
+
+            <a href="bordes.html" class="tool-card">
+                <div class="card-top">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                            <rect x="3" y="3" width="18" height="18" rx="9" />
+                            <rect x="7" y="7" width="10" height="10" rx="4" />
+                        </svg>
+                    </div>
+                    <span class="card-num">08</span>
+                </div>
+                <div>
+                    <h3 class="card-name">Bordes</h3>
+                    <p class="card-desc">Radios, estilos y anchos de borde. Formas CSS puras: círculos, pastillas y blobs.</p>
+                </div>
+                <span class="card-cta">Explorar →</span>
+            </a>
+
+        </div>
+    </section>
+
+ <footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>Toolbox Web</h4>
+            <p>Tu colección de herramientas visuales para diseño web: tipografías, colores, gradientes, sombras y más. Todo listo para copiar y pegar.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explora</h4>
+            <ul>
+                <li><a href="tipografias.html">Tipografías</a></li>
+                <li><a href="colores.html">Colores</a></li>
+                <li><a href="gradientes.html">Gradientes</a></li>
+                <li><a href="sombras.html">Sombras CSS</a></li>
+                <li><a href="animaciones.html">Animaciones</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Más herramientas</h4>
+            <ul>
+                <li><a href="iconos.html">Íconos SVG</a></li>
+                <li><a href="espaciado.html">Espaciado</a></li>
+                <li><a href="bordes.html">Bordes</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span class="footer-brand">Toolbox Web</span>
+        <span>Caja de herramientas web para diseñadores</span>
+    </div>
+</footer>
+
+</body>
+</html>

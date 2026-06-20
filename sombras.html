@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sombras CSS — Toolbox Web</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Estilos base comunes (paleta pastel) -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* ===== ESTILOS ESPECÍFICOS DE SOMBRAS ===== */
+        .shadows-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+        .shadow-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all var(--trans);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        .shadow-card:hover {
+            border-color: var(--border-active);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .shadow-demo {
+            width: 100px;
+            height: 100px;
+            background: #f9fbfd; /* fondo pastel */
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: .75rem;
+            color: var(--text-2);
+        }
+        .shadow-name {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-1);
+        }
+        .shadow-code {
+            background: #f4f9fc; /* fondo claro azulado pastel */
+            border-radius: var(--radius-sm);
+            padding: .6rem .8rem;
+            font-family: var(--font-mono);
+            font-size: .68rem;
+            color: #3A5A6B;
+            width: 100%;
+            text-align: center;
+            word-break: break-word;
+            line-height: 1.6;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1.2rem;
+            color: var(--text-1);
+        }
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Botón flotante (coherente con la paleta pastel) */
+        .floating-home {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 90;
+            width: 48px;
+            height: 48px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-active);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            box-shadow: var(--shadow-hover);
+            transition: all var(--trans);
+            text-decoration: none;
+        }
+        .floating-home:hover {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(123, 167, 201, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                <rect width="26" height="26" rx="6" fill="rgba(123,167,201,.15)"/>
+                <path d="M6 8.5h6M6 13h9M6 17.5h5" stroke="#7BA7C9" stroke-width="1.75" stroke-linecap="round"/>
+                <rect x="16.5" y="11.5" width="3.5" height="3.5" rx="1" fill="#9BC1D9"/>
+            </svg>
+            Toolbox Web
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="tipografias.html">Tipografías</a>
+            <a href="colores.html">Colores</a>
+            <a href="gradientes.html">Gradientes</a>
+            <a href="sombras.html" class="active">Sombras</a>
+            <a href="animaciones.html">Animaciones</a>
+            <a href="iconos.html">Íconos</a>
+            <a href="espaciado.html">Espaciado</a>
+            <a href="bordes.html">Bordes</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1 class="page-title">Sombras CSS</h1>
+        <p class="page-desc">12 estilos de box-shadow: suaves, duras, de colores, neón e inset. Código exacto incluido para copiar y pegar.</p>
+    </header>
+
+    <main class="page-content">
+        <h2 class="section-title">Suaves</h2>
+        <div class="shadows-grid">
+            <div class="shadow-card">
+                <div class="shadow-demo" style="box-shadow: 0 2px 8px rgba(0,0,0,0.08);">Suave 1</div>
+                <div class="shadow-name">Suave sutil</div>
+                <div class="shadow-code">box-shadow: 0 2px 8px rgba(0,0,0,0.08);</div>
+            </div>
+            <div class="shadow-card">
+                <div class="shadow-demo" style="box-shadow: 0 4px 16px rgba(0,0,0,0.06);">Suave 2</div>
+                <div class="shadow-name">Suave elevado</div>
+                <div class="shadow-code">box-shadow: 0 4px 16px rgba(0,0,0,0.06);</div>
+            </div>
+            <div class="shadow-card">
+                <div class="shadow-demo" style="box-shadow: 0 8px 24px rgba(0,0,0,0.05);">Suave 3</div>
+                <div class="shadow-name">Suave difuminado</div>
+                <div class="shadow-code">box-shadow: 0 8px 24px rgba(0,0,0,0.05);</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Duras</h2>
+        <div class="shadows-grid">
+            <div class="shadow-card">
+                <div class="shadow-demo" style="box-shadow: 0 4px 0 rgba(0,0,0,0.15);">Dura 1</div>
+                <div class="shadow-name">Borde sólido</div>
+                <div class="shadow-code">box-shadow: 0 4px 0 rgba(0,0,0,0.15);</div>
+            </div>
+            <div class="shadow-card">
+                <div class="shadow-demo" style="box-shadow: 4px 4px 0 rgba(0,0,0,0.2);">Dura 2</div>
+                <div class="shadow-name">Desplazada</div>
+                <div class="shadow-code">box-shadow: 4px 4px 0 rgba(0,0,0,0.2);</div>
+            </div>
+            <div class="shadow-card">
+                <div class="shadow-demo" style="box-shadow: 0 8px 0 rgba(0,0,0,0.12);">Dura 3</div>
+                <div class="shadow-name">Gruesa inferior</div>
+                <div class="shadow-code">box-shadow: 0 8px 0 rgba(0,0,0,0.12);</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">De colores</h2>
+        <div class="shadows-grid">
+            <div class="shadow-card">
+                <div class="shadow-demo" style="box-shadow: 0 4px 16px rgba(123, 167, 201, 0.25);">Color 1</div>
+                <div class="shadow-name">Azul pastel</div>
+                <div class="shadow-code">box-shadow: 0 4px 16px rgba(123, 167, 201, 0.25);</div>
+            </div>
+            <div class="shadow-card">
+                <div class="shadow-demo" style="box-shadow: 0 6px 20px rgba(125, 181, 165, 0.25);">Color 2</div>
+                <div class="shadow-name">Verde menta</div>
+                <div class="shadow-code">box-shadow: 0 6px 20px rgba(125, 181, 165, 0.25);</div>
+            </div>
+            <div class="shadow-card">
+                <div class="shadow-demo" style="box-shadow: 0 4px 12px rgba(92, 138, 168, 0.2);">Color 3</div>
+                <div class="shadow-name">Azul profundo</div>
+                <div class="shadow-code">box-shadow: 0 4px 12px rgba(92, 138, 168, 0.2);</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Neón</h2>
+        <div class="shadows-grid">
+            <div class="shadow-card">
+                <div class="shadow-demo" style="box-shadow: 0 0 12px rgba(123, 167, 201, 0.5), 0 0 24px rgba(123, 167, 201, 0.2);">Neón 1</div>
+                <div class="shadow-name">Resplandor azul</div>
+                <div class="shadow-code">box-shadow: 0 0 12px rgba(123, 167, 201, 0.5), 0 0 24px rgba(123, 167, 201, 0.2);</div>
+            </div>
+            <div class="shadow-card">
+                <div class="shadow-demo" style="box-shadow: 0 0 10px rgba(125, 181, 165, 0.6), 0 0 20px rgba(125, 181, 165, 0.3);">Neón 2</div>
+                <div class="shadow-name">Resplandor menta</div>
+                <div class="shadow-code">box-shadow: 0 0 10px rgba(125, 181, 165, 0.6), 0 0 20px rgba(125, 181, 165, 0.3);</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Inset (interior)</h2>
+        <div class="shadows-grid">
+            <div class="shadow-card">
+                <div class="shadow-demo" style="box-shadow: inset 0 2px 6px rgba(0,0,0,0.08);">Inset 1</div>
+                <div class="shadow-name">Interior suave</div>
+                <div class="shadow-code">box-shadow: inset 0 2px 6px rgba(0,0,0,0.08);</div>
+            </div>
+            <div class="shadow-card">
+                <div class="shadow-demo" style="box-shadow: inset 0 4px 12px rgba(0,0,0,0.12);">Inset 2</div>
+                <div class="shadow-name">Interior profundo</div>
+                <div class="shadow-code">box-shadow: inset 0 4px 12px rgba(0,0,0,0.12);</div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>Toolbox Web</h4>
+            <p>Tu colección de herramientas visuales para diseño web: tipografías, colores, gradientes, sombras y más. Todo listo para copiar y pegar.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explora</h4>
+            <ul>
+                <li><a href="tipografias.html">Tipografías</a></li>
+                <li><a href="colores.html">Colores</a></li>
+                <li><a href="gradientes.html">Gradientes</a></li>
+                <li><a href="sombras.html">Sombras CSS</a></li>
+                <li><a href="animaciones.html">Animaciones</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Más herramientas</h4>
+            <ul>
+                <li><a href="iconos.html">Íconos SVG</a></li>
+                <li><a href="espaciado.html">Espaciado</a></li>
+                <li><a href="bordes.html">Bordes</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span class="footer-brand">Toolbox Web</span>
+        <span>Caja de herramientas web para diseñadores</span>
+    </div>
+</footer>
+
+    <!-- Botón flotante de regreso al inicio -->
+    <a href="index.html" class="floating-home" title="Volver al inicio">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+    </a>
+</body>
+</html>

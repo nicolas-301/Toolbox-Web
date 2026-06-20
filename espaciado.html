@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espaciado — Toolbox Web</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Estilos base comunes (paleta pastel) -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* ===== ESTILOS ESPECÍFICOS DE ESPACIADO ===== */
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1.2rem;
+            color: var(--text-1);
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+        .section-title:first-of-type { margin-top: 0; }
+
+        /* Escala visual de espaciado */
+        .spacing-scale {
+            display: flex;
+            flex-direction: column;
+            gap: .75rem;
+        }
+        .spacing-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: .75rem 1rem;
+            box-shadow: var(--shadow);
+        }
+        .spacing-bar {
+            height: 24px;
+            background: var(--accent-dim);      /* azul pastel semitransparente */
+            border-radius: 4px;
+            border-left: 2px solid var(--accent);
+        }
+        .spacing-label {
+            font-family: var(--font-mono);
+            font-size: .8rem;
+            color: var(--text-2);
+            min-width: 70px;
+            white-space: nowrap;
+        }
+        .spacing-value {
+            font-family: var(--font-mono);
+            font-size: .75rem;
+            color: var(--text-3);
+            min-width: 90px;
+            text-align: right;
+        }
+
+        /* Variables CSS */
+        .variables-code {
+            background: #f4f9fc;                /* fondo claro azulado pastel */
+            border: 1px solid rgba(160, 180, 200, 0.3);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            font-family: var(--font-mono);
+            font-size: .75rem;
+            color: #3A5A6B;
+            white-space: pre;
+            line-height: 1.8;
+            overflow-x: auto;
+            box-shadow: var(--shadow);
+        }
+
+        /* Escala tipográfica */
+        .type-scale {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .type-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+        }
+        .type-sample {
+            font-family: var(--font-display);
+            line-height: 1.2;
+            color: var(--text-1);
+        }
+        .type-info {
+            display: flex;
+            gap: 1rem;
+            font-family: var(--font-mono);
+            font-size: .7rem;
+            color: var(--text-3);
+        }
+        .type-info span {
+            background: var(--bg-secondary);
+            padding: .15rem .5rem;
+            border-radius: 4px;
+        }
+
+        /* Botón flotante (coherente con la paleta pastel) */
+        .floating-home {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 90;
+            width: 48px;
+            height: 48px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-active);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            box-shadow: var(--shadow-hover);
+            transition: all var(--trans);
+            text-decoration: none;
+        }
+        .floating-home:hover {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(123, 167, 201, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                <rect width="26" height="26" rx="6" fill="rgba(123,167,201,.15)"/>
+                <path d="M6 8.5h6M6 13h9M6 17.5h5" stroke="#7BA7C9" stroke-width="1.75" stroke-linecap="round"/>
+                <rect x="16.5" y="11.5" width="3.5" height="3.5" rx="1" fill="#9BC1D9"/>
+            </svg>
+            Toolbox Web
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="tipografias.html">Tipografías</a>
+            <a href="colores.html">Colores</a>
+            <a href="gradientes.html">Gradientes</a>
+            <a href="sombras.html">Sombras</a>
+            <a href="animaciones.html">Animaciones</a>
+            <a href="iconos.html">Íconos</a>
+            <a href="espaciado.html" class="active">Espaciado</a>
+            <a href="bordes.html">Bordes</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1 class="page-title">Espaciado</h1>
+        <p class="page-desc">Escala visual de espaciado en px y rem, variables CSS listas para copiar y una escala tipográfica completa.</p>
+    </header>
+
+    <main class="page-content">
+        <!-- Escala de espaciado -->
+        <h2 class="section-title">Escala de espaciado</h2>
+        <div class="spacing-scale">
+            <div class="spacing-row">
+                <span class="spacing-label">xs</span>
+                <div class="spacing-bar" style="width: 4px;"></div>
+                <span class="spacing-value">4px / 0.25rem</span>
+            </div>
+            <div class="spacing-row">
+                <span class="spacing-label">sm</span>
+                <div class="spacing-bar" style="width: 8px;"></div>
+                <span class="spacing-value">8px / 0.5rem</span>
+            </div>
+            <div class="spacing-row">
+                <span class="spacing-label">md</span>
+                <div class="spacing-bar" style="width: 12px;"></div>
+                <span class="spacing-value">12px / 0.75rem</span>
+            </div>
+            <div class="spacing-row">
+                <span class="spacing-label">base</span>
+                <div class="spacing-bar" style="width: 16px;"></div>
+                <span class="spacing-value">16px / 1rem</span>
+            </div>
+            <div class="spacing-row">
+                <span class="spacing-label">lg</span>
+                <div class="spacing-bar" style="width: 24px;"></div>
+                <span class="spacing-value">24px / 1.5rem</span>
+            </div>
+            <div class="spacing-row">
+                <span class="spacing-label">xl</span>
+                <div class="spacing-bar" style="width: 32px;"></div>
+                <span class="spacing-value">32px / 2rem</span>
+            </div>
+            <div class="spacing-row">
+                <span class="spacing-label">2xl</span>
+                <div class="spacing-bar" style="width: 48px;"></div>
+                <span class="spacing-value">48px / 3rem</span>
+            </div>
+            <div class="spacing-row">
+                <span class="spacing-label">3xl</span>
+                <div class="spacing-bar" style="width: 64px;"></div>
+                <span class="spacing-value">64px / 4rem</span>
+            </div>
+            <div class="spacing-row">
+                <span class="spacing-label">4xl</span>
+                <div class="spacing-bar" style="width: 96px;"></div>
+                <span class="spacing-value">96px / 6rem</span>
+            </div>
+        </div>
+
+        <!-- Variables CSS de espaciado -->
+        <h2 class="section-title">Variables CSS</h2>
+        <div class="variables-code">
+:root {
+  /* Espaciado */
+  --space-xs: 0.25rem; /* 4px */
+  --space-sm: 0.5rem; /* 8px */
+  --space-md: 0.75rem; /* 12px */
+  --space-base: 1rem; /* 16px */
+  --space-lg: 1.5rem; /* 24px */
+  --space-xl: 2rem; /* 32px */
+  --space-2xl: 3rem; /* 48px */
+  --space-3xl: 4rem; /* 64px */
+  --space-4xl: 6rem; /* 96px */
+}
+        </div>
+
+        <!-- Escala tipográfica -->
+        <h2 class="section-title">Escala tipográfica</h2>
+        <div class="type-scale">
+            <div class="type-card">
+                <div class="type-sample" style="font-size: 0.75rem;">Texto xs</div>
+                <div class="type-info">
+                    <span>0.75rem</span>
+                    <span>12px</span>
+                </div>
+            </div>
+            <div class="type-card">
+                <div class="type-sample" style="font-size: 0.875rem;">Texto sm</div>
+                <div class="type-info">
+                    <span>0.875rem</span>
+                    <span>14px</span>
+                </div>
+            </div>
+            <div class="type-card">
+                <div class="type-sample" style="font-size: 1rem;">Texto base</div>
+                <div class="type-info">
+                    <span>1rem</span>
+                    <span>16px</span>
+                </div>
+            </div>
+            <div class="type-card">
+                <div class="type-sample" style="font-size: 1.125rem;">Texto lg</div>
+                <div class="type-info">
+                    <span>1.125rem</span>
+                    <span>18px</span>
+                </div>
+            </div>
+            <div class="type-card">
+                <div class="type-sample" style="font-size: 1.25rem;">Texto xl</div>
+                <div class="type-info">
+                    <span>1.25rem</span>
+                    <span>20px</span>
+                </div>
+            </div>
+            <div class="type-card">
+                <div class="type-sample" style="font-size: 1.5rem;">Texto 2xl</div>
+                <div class="type-info">
+                    <span>1.5rem</span>
+                    <span>24px</span>
+                </div>
+            </div>
+            <div class="type-card">
+                <div class="type-sample" style="font-size: 1.875rem;">Texto 3xl</div>
+                <div class="type-info">
+                    <span>1.875rem</span>
+                    <span>30px</span>
+                </div>
+            </div>
+            <div class="type-card">
+                <div class="type-sample" style="font-size: 2.25rem;">Texto 4xl</div>
+                <div class="type-info">
+                    <span>2.25rem</span>
+                    <span>36px</span>
+                </div>
+            </div>
+            <div class="type-card">
+                <div class="type-sample" style="font-size: 3rem; font-weight: 700;">Título 5xl</div>
+                <div class="type-info">
+                    <span>3rem</span>
+                    <span>48px</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>Toolbox Web</h4>
+            <p>Tu colección de herramientas visuales para diseño web: tipografías, colores, gradientes, sombras y más. Todo listo para copiar y pegar.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explora</h4>
+            <ul>
+                <li><a href="tipografias.html">Tipografías</a></li>
+                <li><a href="colores.html">Colores</a></li>
+                <li><a href="gradientes.html">Gradientes</a></li>
+                <li><a href="sombras.html">Sombras CSS</a></li>
+                <li><a href="animaciones.html">Animaciones</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Más herramientas</h4>
+            <ul>
+                <li><a href="iconos.html">Íconos SVG</a></li>
+                <li><a href="espaciado.html">Espaciado</a></li>
+                <li><a href="bordes.html">Bordes</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span class="footer-brand">Toolbox Web</span>
+        <span>Caja de herramientas web para diseñadores</span>
+    </div>
+</footer>
+
+    <!-- Botón flotante de regreso al inicio -->
+    <a href="index.html" class="floating-home" title="Volver al inicio">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+    </a>
+</body>
+</html>
